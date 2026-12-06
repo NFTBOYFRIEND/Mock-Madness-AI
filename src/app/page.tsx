@@ -78,7 +78,8 @@ function DashboardContent() {
   const [units, setUnits] = useState<LearningUnit[]>([]);
   const [progress, setProgress] = useState<LearningProgress[]>([]);
   const [mocks, setMocks] = useState<MockRecord[]>([]);
-  const [attempts, setAttempts] = useState<QuestionAttempt[]>([]);\n  const [attemptCount, setAttemptCount] = useState(0);
+  const [attempts, setAttempts] = useState<QuestionAttempt[]>([]);
+  const [attemptCount, setAttemptCount] = useState(0);
   const [selectedSubjectId, setSelectedSubjectId] = useState("");
   const [selectedTopicId, setSelectedTopicId] = useState("");
   const [selectedUnitId, setSelectedUnitId] = useState("");
@@ -127,7 +128,8 @@ function DashboardContent() {
     setUnits((unitResult.data || []) as LearningUnit[]);
     setProgress((progressResult.data || []) as LearningProgress[]);
     setMocks((mockResult.data || []) as MockRecord[]);
-    setAttempts((attemptResult.data || []) as QuestionAttempt[]);\n    setAttemptCount(attemptResult.count || 0);
+    setAttempts((attemptResult.data || []) as QuestionAttempt[]);
+    setAttemptCount(attemptResult.count || 0);
     const currentEnrollments = (enrollmentResult.data || []) as Enrollment[];
     setActiveEnrollmentId(currentEnrollments.find(item => item.is_primary)?.id || currentEnrollments[0]?.id || "");
     const firstSubject = (subjectResult.data || [])[0] as Subject | undefined;
@@ -252,7 +254,7 @@ function DashboardContent() {
               <section className="metric-card"><div className="metric-icon green"><Target size={21}/></div><div className="metric-copy"><p>Overall accuracy</p><div className="metric-value-row"><strong>{answeredTotal ? `${accuracy}%` : "—"}</strong></div><span className="metric-helper">{answeredTotal.toLocaleString("en-IN")} answered questions</span></div></section>
             </div>
             <div className="overview-charts">
-              <section className="panel progress-panel"><div className="panel-heading"><div><h2>Preparation progress</h2><p>Completion across loaded active learning units</p></div></div><div className="chart-wrap" style={{ height: 230, display: "grid", placeItems: "center" }}><div style={{ width: "80%" }}><strong>{units.length ? Math.round(completedInCatalogue / units.length * 100) : 0}%</strong><ProgressBar value={units.length ? completedInCatalogue / units.length * 100 : 0}/><p>{completedInCatalogue} completed out of {units.length} loaded units</p></div></div><div className="chart-footer"><span><i className="legend-dot"/>Syllabus completion</span><span>{completedUnits} saved progress records</span></div></section>
+              <section className="panel progress-panel"><div className="panel-heading"><div><h2>Preparation progress</h2><p>Completion across loaded active learning units</p></div></div><div className="chart-wrap" style={{ height: 230, display: "grid", placeItems: "center" }}><div style={{ width: "80%" }}><strong>{units.length ? Math.round(completedInCatalogue / units.length * 100) : 0}%</strong><ProgressBar value={units.length ? completedInCatalogue / units.length * 100 : 0}/><p>{completedInCatalogue} completed out of {units.length} loaded units</p></div></div><div className="chart-footer"><span><i className="legend-dot"/>Syllabus completion</span><span>{completedInCatalogue} saved progress records</span></div></section>
               <section className="panel performance-panel"><div className="panel-heading"><div><h2>Mock performance</h2><p>Submitted mock attempts only</p></div></div><div className="donut-layout"><div className="donut" style={{ background: `conic-gradient(#20b47e 0% ${averageMockAccuracy}%, #f06a6a ${averageMockAccuracy}% ${Math.min(100, averageMockAccuracy + 0.1)}%, #edf0f6 ${Math.min(100, averageMockAccuracy + 0.1)}% 100%)` }}><div className="donut-hole"><strong>{submittedMocks.length ? `${averageMockAccuracy}%` : "—"}</strong><span>Avg. accuracy</span></div></div><div className="donut-legend"><div><i className="legend-square correct"/> <span>Correct</span><strong>{correctTotal.toLocaleString("en-IN")}</strong></div><div><i className="legend-square incorrect"/> <span>Incorrect</span><strong>{incorrectTotal.toLocaleString("en-IN")}</strong></div><div><i className="legend-square skipped"/> <span>Unanswered</span><strong>{unansweredTotal.toLocaleString("en-IN")}</strong></div><div className="total-questions"><span>Questions attempted</span><strong>{attemptCount.toLocaleString("en-IN")}</strong></div></div></div></section>
             </div>
             <div className="bottom-grid">
