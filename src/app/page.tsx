@@ -130,7 +130,7 @@ function DashboardContent() {
     if (unitCountError) { setError(unitCountError.message); setLoading(false); return; }
     const pageSize = 1000;
     const pageStarts = Array.from({ length: Math.ceil((unitTotal || 0) / pageSize) }, (_, index) => index * pageSize);
-    const unitPages = await Promise.all(pageStarts.map(start => supabase.from("learning_units").select("id,subtopic_id,name,description,sequence").eq("active", true).order("sequence", { ascending: true }).range(start, start + pageSize - 1)));
+    const unitPages = await Promise.all(pageStarts.map(start => supabase.from("learning_units").select("id,subtopic_id,name,description,sequence").eq("active", true).order("sequence", { ascending: true }).order("id", { ascending: true }).range(start, start + pageSize - 1)));
     const unitPageError = unitPages.find(page => page.error);
     if (unitPageError?.error) { setError(unitPageError.error.message); setLoading(false); return; }
     setUnits(unitPages.flatMap(page => (page.data || []) as LearningUnit[]));
