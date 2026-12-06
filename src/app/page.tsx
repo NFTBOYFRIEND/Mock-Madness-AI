@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import AuthGate from "@/components/auth-gate";
+import StudentOnboarding from "@/components/student-onboarding";
 import {
   Activity, ArrowDownRight, ArrowRight, ArrowUpRight, Award, Bell, BookOpen,
   CalendarDays, Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight,
@@ -225,5 +226,5 @@ function DashboardContent() {
 
 
 export default function HomePage() {
-  return <AuthGate><DashboardContent /></AuthGate>;
+  return <AuthGate><StudentOnboarding><DashboardContent /></StudentOnboarding></AuthGate>;
 }
