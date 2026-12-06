@@ -1,8 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
-import Image from "next/image";
-import { CalendarDays, Check, ChevronDown, Plus, Trash2, GraduationCap, Sparkles } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { Check, Plus, Trash2, GraduationCap, Sparkles } from "lucide-react";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 
 type Exam = { id: string; name: string; short_name: string | null; conducting_body: string | null };
