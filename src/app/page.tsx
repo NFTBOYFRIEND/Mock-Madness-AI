@@ -242,7 +242,23 @@ function DashboardContent() {
     Profile: "Manage your learner profile and exam enrolments.",
   };
 
-  if (loading) return <main className="app-shell"><div className="page-content"><p>Loading your Mock Madness workspace…</p></div></main>;
+  if (loading) return (
+    <main className="workspace-loading" role="status" aria-live="polite">
+      <div className="workspace-loading-card">
+        <div className="workspace-loading-brand">
+          <span className="workspace-loading-mark">M</span>
+          <span><strong>Mock Madness AI</strong><small>YOUR STUDY WORKSPACE</small></span>
+        </div>
+        <div className="workspace-loading-spinner" aria-hidden="true" />
+        <h1>Preparing your workspace</h1>
+        <p>Loading your syllabus, learning progress and exam data…</p>
+        <div className="workspace-loading-skeleton" aria-hidden="true">
+          <span /><span /><span />
+        </div>
+        <small className="workspace-loading-foot">This usually takes just a moment</small>
+      </div>
+    </main>
+  );
 
   return (
     <main className={`app-shell ${sidebarOpen ? "" : "sidebar-collapsed"}`}>
