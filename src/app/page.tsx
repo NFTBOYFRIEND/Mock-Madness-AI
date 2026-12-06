@@ -151,7 +151,7 @@ function DashboardContent() {
   const unitStatus = (unit: LearningUnit) => {
     const item = progressByUnit.get(unit.id);
     if (item?.is_completed || item?.status === "completed") return "completed";
-    if (item?.status === "in_progress" || item?.status === "in-progress" || item?.questions_attempted > 0) return "in-progress";
+    if (item?.status === "in_progress" || item?.status === "in-progress" || (item?.questions_attempted ?? 0) > 0) return "in-progress";
     return "not-started";
   };
   const completedInCatalogue = units.filter(unit => unitStatus(unit) === "completed").length;
