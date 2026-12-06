@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import type { User } from "@supabase/supabase-js";
 import { Check, Plus, Trash2, GraduationCap, Sparkles } from "lucide-react";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 
@@ -12,7 +13,7 @@ export default function StudentOnboarding({ children }: { children: React.ReactN
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
-  const [user, setUser] = useState<any>(null);
+  const [user, setUser] = useState<User | null>(null);
   const [profileName, setProfileName] = useState("");
   const [avatarUrl, setAvatarUrl] = useState("");
   const [exams, setExams] = useState<Exam[]>([]);
@@ -31,13 +32,25 @@ export default function StudentOnboarding({ children }: { children: React.ReactN
     const metadata = currentUser.user_metadata || {};
     const googleName = metadata.full_name || metadata.name || currentUser.email?.split("@")[0] || "";
     const googleAvatar = metadata.avatar_url || metadata.picture || "";
-    setProfileName(googleName);
-    setAvatarUrl(googleAvatar);
+    const { data: existingProfile, error: existingProfileError } = await supabase
+      .from("profiles")
+      .select("display_name,avatar_url")
+      .eq("user_id", currentUser.id)
+      .maybeSingle();
+    if (existingProfileError) {
+      setError("Could not load your saved profile: " + existingProfileError.message);
+      setLoading(false);
+      return;
+    }
+    const savedName = existingProfile?.display_name || googleName;
+    const savedAvatar = googleAvatar || existingProfile?.avatar_url || "";
+    setProfileName(savedName);
+    setAvatarUrl(savedAvatar);
 
     const { error: profileError } = await supabase.from("profiles").upsert({
       user_id: currentUser.id,
-      display_name: googleName,
-      avatar_url: googleAvatar || null,
+      display_name: savedName,
+      avatar_url: savedAvatar || null,
       updated_at: new Date().toISOString(),
     }, { onConflict: "user_id" });
     if (profileError) { setError("Could not save your profile: " + profileError.message); setLoading(false); return; }
