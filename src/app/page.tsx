@@ -7,8 +7,8 @@ import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import {
   Activity, ArrowRight, BookOpen, CalendarDays, Check, CheckCircle2,
   ChevronDown, ChevronRight, Circle, ClipboardCheck, Clock3, Flame,
-  GraduationCap, Home, Layers3, Menu, PanelLeftClose, Search, Sparkles,
-  Target, Trophy, UserRound, X,
+  GraduationCap, Home, Layers3, Menu, PanelLeftClose, Search,
+  Target, UserRound, X,
 } from "lucide-react";
 
 type Page = "Overview" | "Mocks" | "Learning Units" | "Completions" | "Profile";
@@ -78,7 +78,7 @@ function DashboardContent() {
   const [units, setUnits] = useState<LearningUnit[]>([]);
   const [progress, setProgress] = useState<LearningProgress[]>([]);
   const [mocks, setMocks] = useState<MockRecord[]>([]);
-  const [attempts, setAttempts] = useState<QuestionAttempt[]>([]);
+  const [attempts, setAttempts] = useState<QuestionAttempt[]>([]);\n  const [attemptCount, setAttemptCount] = useState(0);
   const [selectedSubjectId, setSelectedSubjectId] = useState("");
   const [selectedTopicId, setSelectedTopicId] = useState("");
   const [selectedUnitId, setSelectedUnitId] = useState("");
@@ -105,7 +105,7 @@ function DashboardContent() {
       supabase.from("learning_units").select("id,subtopic_id,name,description,concept_notes,rules,sequence").eq("active", true).order("sequence", { ascending: true }).limit(500),
       supabase.from("user_learning_progress").select("learning_unit_id,status,is_completed,mastery_score,questions_attempted,correct_count,total_study_seconds").eq("user_id", user.id),
       supabase.from("mocks").select("id,mock_type,status,total_questions,score,accuracy_percentage,correct_count,incorrect_count,unanswered_count,duration_seconds,created_at,submitted_at,exam_name").eq("user_id", user.id).order("created_at", { ascending: false }).limit(100),
-      supabase.from("user_question_attempts").select("is_correct,attempted_at").eq("user_id", user.id).order("attempted_at", { ascending: false }).limit(2000),
+      supabase.from("user_question_attempts").select("is_correct,attempted_at", { count: "exact" }).eq("user_id", user.id).order("attempted_at", { ascending: false }).limit(2000),
     ]);
     const failed = [profileResult, enrollmentResult, subjectResult, topicResult, subtopicResult, unitResult, progressResult, mockResult, attemptResult].find(result => result.error);
     if (failed?.error) { setError(failed.error.message); setLoading(false); return; }
@@ -127,7 +127,7 @@ function DashboardContent() {
     setUnits((unitResult.data || []) as LearningUnit[]);
     setProgress((progressResult.data || []) as LearningProgress[]);
     setMocks((mockResult.data || []) as MockRecord[]);
-    setAttempts((attemptResult.data || []) as QuestionAttempt[]);
+    setAttempts((attemptResult.data || []) as QuestionAttempt[]);\n    setAttemptCount(attemptResult.count || 0);
     const currentEnrollments = (enrollmentResult.data || []) as Enrollment[];
     setActiveEnrollmentId(currentEnrollments.find(item => item.is_primary)?.id || currentEnrollments[0]?.id || "");
     const firstSubject = (subjectResult.data || [])[0] as Subject | undefined;
@@ -248,12 +248,12 @@ function DashboardContent() {
               <section className="metric-card"><div className="metric-icon violet"><CalendarDays size={21}/></div><div className="metric-copy"><p>Target days</p><div className="metric-value-row"><strong>{daysRemaining ?? "—"}</strong></div><span className="metric-helper">Until your exam date</span></div></section>
               <section className="metric-card"><div className="metric-icon purple"><Layers3 size={21}/></div><div className="metric-copy"><p>Learning units</p><div className="metric-value-row"><strong>{completedInCatalogue.toLocaleString("en-IN")} / {units.length.toLocaleString("en-IN")}</strong></div><span className="metric-helper">{units.length ? Math.round(completedInCatalogue / units.length * 100) : 0}% of loaded syllabus completed</span></div></section>
               <section className="metric-card"><div className="metric-icon blue"><ClipboardCheck size={21}/></div><div className="metric-copy"><p>Total mocks</p><div className="metric-value-row"><strong>{submittedMocks.length}</strong></div><span className="metric-helper">Submitted attempts</span></div></section>
-              <section className="metric-card"><div className="metric-icon orange"><Flame size={21}/></div><div className="metric-copy"><p>Question attempts</p><div className="metric-value-row"><strong>{attempts.length.toLocaleString("en-IN")}</strong></div><span className="metric-helper">Recorded answers</span></div></section>
+              <section className="metric-card"><div className="metric-icon orange"><Flame size={21}/></div><div className="metric-copy"><p>Question attempts</p><div className="metric-value-row"><strong>{attemptCount.toLocaleString("en-IN")}</strong></div><span className="metric-helper">Recorded answers</span></div></section>
               <section className="metric-card"><div className="metric-icon green"><Target size={21}/></div><div className="metric-copy"><p>Overall accuracy</p><div className="metric-value-row"><strong>{answeredTotal ? `${accuracy}%` : "—"}</strong></div><span className="metric-helper">{answeredTotal.toLocaleString("en-IN")} answered questions</span></div></section>
             </div>
             <div className="overview-charts">
               <section className="panel progress-panel"><div className="panel-heading"><div><h2>Preparation progress</h2><p>Completion across loaded active learning units</p></div></div><div className="chart-wrap" style={{ height: 230, display: "grid", placeItems: "center" }}><div style={{ width: "80%" }}><strong>{units.length ? Math.round(completedInCatalogue / units.length * 100) : 0}%</strong><ProgressBar value={units.length ? completedInCatalogue / units.length * 100 : 0}/><p>{completedInCatalogue} completed out of {units.length} loaded units</p></div></div><div className="chart-footer"><span><i className="legend-dot"/>Syllabus completion</span><span>{completedUnits} saved progress records</span></div></section>
-              <section className="panel performance-panel"><div className="panel-heading"><div><h2>Mock performance</h2><p>Submitted mock attempts only</p></div></div><div className="donut-layout"><div className="donut"><div className="donut-hole"><strong>{submittedMocks.length ? `${averageMockAccuracy}%` : "—"}</strong><span>Avg. accuracy</span></div></div><div className="donut-legend"><div><i className="legend-square correct"/> <span>Correct</span><strong>{correctTotal.toLocaleString("en-IN")}</strong></div><div><i className="legend-square incorrect"/> <span>Incorrect</span><strong>{incorrectTotal.toLocaleString("en-IN")}</strong></div><div><i className="legend-square skipped"/> <span>Unanswered</span><strong>{unansweredTotal.toLocaleString("en-IN")}</strong></div><div className="total-questions"><span>Questions attempted</span><strong>{attempts.length.toLocaleString("en-IN")}</strong></div></div></div></section>
+              <section className="panel performance-panel"><div className="panel-heading"><div><h2>Mock performance</h2><p>Submitted mock attempts only</p></div></div><div className="donut-layout"><div className="donut" style={{ background: `conic-gradient(#20b47e 0% ${averageMockAccuracy}%, #f06a6a ${averageMockAccuracy}% ${Math.min(100, averageMockAccuracy + 0.1)}%, #edf0f6 ${Math.min(100, averageMockAccuracy + 0.1)}% 100%)` }}><div className="donut-hole"><strong>{submittedMocks.length ? `${averageMockAccuracy}%` : "—"}</strong><span>Avg. accuracy</span></div></div><div className="donut-legend"><div><i className="legend-square correct"/> <span>Correct</span><strong>{correctTotal.toLocaleString("en-IN")}</strong></div><div><i className="legend-square incorrect"/> <span>Incorrect</span><strong>{incorrectTotal.toLocaleString("en-IN")}</strong></div><div><i className="legend-square skipped"/> <span>Unanswered</span><strong>{unansweredTotal.toLocaleString("en-IN")}</strong></div><div className="total-questions"><span>Questions attempted</span><strong>{attemptCount.toLocaleString("en-IN")}</strong></div></div></div></section>
             </div>
             <div className="bottom-grid">
               <section className="panel recent-panel"><div className="panel-heading"><div><h2><Clock3 size={18}/>Recent mocks</h2><p>Latest saved attempts</p></div><button className="text-link" onClick={() => selectPage("Mocks")}>View all <ArrowRight size={14}/></button></div>{submittedMocks.length ? <div className="table-scroll"><table><thead><tr><th>Mock</th><th>Questions</th><th>Accuracy</th><th>Score</th><th>Date</th></tr></thead><tbody>{submittedMocks.slice(0,5).map(mock => <tr key={mock.id}><td className="mock-name">{mock.exam_name || mock.mock_type}</td><td>{mock.total_questions}</td><td><span className="table-score">{Number(mock.accuracy_percentage || 0)}%</span></td><td className="score-cell">{mock.score ?? "—"}</td><td className="muted-cell">{formatDate(mock.submitted_at || mock.created_at)}</td></tr>)}</tbody></table></div> : <EmptyState title="No mock attempts yet" body="Your submitted mocks will appear here after you complete your first test."/>}</section>
