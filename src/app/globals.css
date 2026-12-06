@@ -41,3 +41,26 @@
 .onboarding-drafts{display:grid;gap:10px;margin-top:14px}.onboarding-exam{border:1px solid #e9e8f1;border-radius:12px;padding:13px 14px}.onboarding-exam-title{display:flex;align-items:center;gap:10px;margin-bottom:12px}.onboarding-exam-icon{width:32px;height:32px;border-radius:9px;background:#f1edff;color:#7548d9;display:grid;place-items:center}.onboarding-exam-title strong,.onboarding-exam-title small{display:block}.onboarding-exam-title strong{font-size:12px;color:#28263e}.onboarding-exam-title small{font-size:9px;color:#85899a;margin-top:3px}.onboarding-exam-title button{margin-left:auto;border:0;background:transparent;color:#a0a2b0;padding:6px}.onboarding-date-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .onboarding-error{margin-top:13px;padding:10px 12px;border:1px solid #ffd8d5;background:#fff2f1;border-radius:9px;color:#b42318;font-size:11px;line-height:1.5}.onboarding-submit{width:100%;height:46px;margin-top:20px;border:0;border-radius:10px;background:linear-gradient(100deg,#7746ec,#6237d2);color:white;display:flex;align-items:center;justify-content:center;gap:9px;font-size:12px;font-weight:800;box-shadow:0 8px 18px #6940d52a}.onboarding-submit:disabled{opacity:.45;cursor:not-allowed}.onboarding-footnote{margin:12px 0 0;text-align:center;color:#9295a4;font-size:9px;line-height:1.5}.onboarding-loading{min-height:100vh;display:grid;place-items:center;background:#f7f8fc;color:#77758a;font-size:13px}
 @media(max-width:620px){.onboarding-screen{padding:16px 10px}.onboarding-card{padding:24px 17px;border-radius:16px}.onboarding-intro{margin-top:26px}.onboarding-intro h1{font-size:25px}.onboarding-add-row{flex-wrap:wrap}.onboarding-add-row select{flex-basis:100%}.onboarding-add-row input{flex:1;max-width:none}.onboarding-date-grid{grid-template-columns:1fr}.onboarding-add{justify-content:center}}
+
+
+/* Workspace loading state */
+.workspace-loading{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 0%,#eee8ff 0,transparent 48%),#f7f8fc;font-family:'DM Sans',sans-serif}
+.workspace-loading-card{width:min(100%,440px);padding:34px 36px 30px;border:1px solid #e9e6f4;border-radius:20px;background:#ffffffed;box-shadow:0 22px 70px #34205d12;text-align:center}
+.workspace-loading-brand{display:flex;align-items:center;justify-content:center;gap:10px;text-align:left;margin-bottom:34px}
+.workspace-loading-mark{width:39px;height:39px;border-radius:12px;background:linear-gradient(140deg,#9f7aff,#6130d8);display:grid;place-items:center;color:#fff;font:800 26px Manrope,sans-serif;box-shadow:0 7px 20px #7a4cfb35}
+.workspace-loading-brand strong,.workspace-loading-brand small{display:block}
+.workspace-loading-brand strong{color:#24213b;font:800 14px Manrope,sans-serif;letter-spacing:-.3px}
+.workspace-loading-brand small{margin-top:3px;color:#928aa9;font-size:8px;font-weight:800;letter-spacing:1.5px}
+.workspace-loading-spinner{width:38px;height:38px;margin:0 auto 17px;border:3px solid #eee9fb;border-top-color:#7544df;border-right-color:#a58aef;border-radius:50%;animation:workspace-spin .85s linear infinite}
+.workspace-loading-card h1{margin:0;color:#24213b;font:800 21px Manrope,sans-serif;letter-spacing:-.6px}
+.workspace-loading-card>p{margin:8px 0 23px;color:#85899b;font-size:11px;line-height:1.6}
+.workspace-loading-skeleton{display:grid;gap:9px;text-align:left}
+.workspace-loading-skeleton span{height:9px;border-radius:20px;background:linear-gradient(90deg,#f0eef7 25%,#e6e0f4 45%,#f0eef7 65%);background-size:220% 100%;animation:workspace-shimmer 1.35s ease-in-out infinite}
+.workspace-loading-skeleton span:nth-child(1){width:100%}
+.workspace-loading-skeleton span:nth-child(2){width:78%}
+.workspace-loading-skeleton span:nth-child(3){width:88%}
+.workspace-loading-foot{display:block;margin-top:20px;color:#a09caf;font-size:9px}
+@keyframes workspace-spin{to{transform:rotate(360deg)}}
+@keyframes workspace-shimmer{to{background-position:-220% 0}}
+@media(max-width:480px){.workspace-loading-card{padding:28px 22px;border-radius:16px}.workspace-loading-card h1{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.workspace-loading-spinner,.workspace-loading-skeleton span{animation:none}}
