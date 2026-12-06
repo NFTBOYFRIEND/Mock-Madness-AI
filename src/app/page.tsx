@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import AuthGate from "@/components/auth-gate";
 import {
   Activity, ArrowDownRight, ArrowRight, ArrowUpRight, Award, Bell, BookOpen,
   CalendarDays, Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight,
@@ -82,7 +83,7 @@ function EmptyState({ title, body }: { title: string; body: string }) {
   return <div className="empty-state"><div className="empty-icon"><Layers3 size={22}/></div><strong>{title}</strong><p>{body}</p></div>;
 }
 
-export default function HomePage() {
+function DashboardContent() {
   const [page, setPage] = useState<Page>("Overview");
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [mobileNav, setMobileNav] = useState(false);
@@ -220,4 +221,9 @@ export default function HomePage() {
       </section>
     </main>
   );
+}
+
+
+export default function HomePage() {
+  return <AuthGate><DashboardContent /></AuthGate>;
 }
