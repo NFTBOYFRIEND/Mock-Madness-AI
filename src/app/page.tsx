@@ -215,7 +215,7 @@ function DashboardContent() {
       user_id: profile.user_id, learning_unit_id: unit.id,
       mastery_score: existing?.mastery_score || 0, questions_attempted: existing?.questions_attempted || 0,
       correct_count: existing?.correct_count || 0, incorrect_count: Math.max(0, (existing?.questions_attempted || 0) - (existing?.correct_count || 0)),
-      status: complete ? "completed" : "not_started", is_completed: complete,
+      status: complete ? "completed" : "not_started",
       started_at: existing ? undefined : now, completed_at: complete ? now : null,
       last_studied_at: complete ? now : existing ? undefined : null,
       total_study_seconds: existing?.total_study_seconds || 0, updated_at: now,
