@@ -1,0 +1,6 @@
+data/
+config/agents.json
+.env
+.venv/
+__pycache__/
+*.py[cod]
