@@ -1,0 +1,14 @@
+[
+  {
+    "id": "sub-mapping",
+    "name": "Sub Mapping",
+    "script": "Sub Mapping.py",
+    "args": []
+  },
+  {
+    "id": "qwen-processing",
+    "name": "Qwen Processing",
+    "script": "Qwen.py",
+    "args": []
+  }
+]
